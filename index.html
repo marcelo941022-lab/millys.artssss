@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milly’s Arts 💖</title>
+  <style>
+    :root {
+      --roxo: #a978ff;
+      --lilas: #d3b9ff;
+      --branco: #fff;
+      --cinza: #f6f5f9;
+      --texto: #3c2a4d;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background: var(--cinza); color: var(--texto); }
+    header {
+      background: var(--roxo);
+      color: var(--branco);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 { font-size: 1.6rem; }
+    nav a {
+      color: var(--branco);
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover { text-decoration: underline; }
+    main { padding: 2rem; max-width: 1200px; margin: auto; }
+    .banner {
+      background: linear-gradient(135deg, var(--lilas), var(--roxo));
+      color: var(--branco);
+      border-radius: 20px;
+      text-align: center;
+      padding: 4rem 2rem;
+      margin-bottom: 3rem;
+    }
+    .banner h2 { font-size: 2.2rem; margin-bottom: .5rem; }
+    .banner button {
+      background: var(--branco);
+      color: var(--roxo);
+      border: none;
+      padding: .8rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+    .produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--branco);
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      padding: 1rem;
+      text-align: center;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 12px;
+      height: 200px;
+      object-fit: cover;
+    }
+    .card h3 { margin: 0.7rem 0 0.3rem; }
+    .card p { color: var(--roxo); font-weight: bold; }
+    .card button {
+      background: var(--roxo);
+      color: var(--branco);
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      margin-top: 0.5rem;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: var(--roxo);
+      color: var(--branco);
+      margin-top: 3rem;
+      border-radius: 15px 15px 0 0;
+    }
+    #cart {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--roxo);
+      color: var(--branco);
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    #whatsapp {
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      background: #25D366;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    #modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      align-items: center; justify-content: center;
+    }
+    #modal-content {
+      background: var(--branco);
+      padding: 2rem;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Milly’s Arts 💖</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#" onclick="abrirCarrinho()">Carrinho 🛍️</a>
+      <a href="#admin">Admin</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="banner">
+      <h2>Bem-vindo à Milly’s Arts 💖</h2>
+      <p>Presentes artesanais feitos com amor 💜</p>
+      <button onclick="scrollToSection('produtos')">Ver Produtos</button>
+    </section>
+
+    <section id="produtos">
+      <h2 style="margin-bottom:1rem;">Recomendados para Você</h2>
+      <div class="produtos" id="lista-produtos"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>💌 Contato: millysarts.my@gmail.com | Instagram: @millys.arts</p>
+  </footer>
+
+  <button id="cart" onclick="abrirCarrinho()">🛒</button>
+  <a id="whatsapp" href="https://wa.me/5599999999999" target="_blank">💬</a>
+
+  <!-- Modal do carrinho -->
+  <div id="modal">
+    <div id="modal-content">
+      <h3>🛍️ Seu Carrinho</h3>
+      <div id="itens-carrinho"></div>
+      <p id="total"></p>
+      <button onclick="finalizarPedido()">Finalizar Pedido</button>
+      <button onclick="fecharCarrinho()" style="margin-top:10px;background:#ccc;color:#333;">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    const produtos = [
+      { id: 1, nome: "Caixa Personalizada", preco: 49.90, img: "https://images.unsplash.com/photo-1612831455543-f9c8e5b03a37?w=800" },
+      { id: 2, nome: "Caneca Decorada", preco: 34.90, img: "https://images.unsplash.com/photo-1616627982301-60e5dede2e9a?w=800" },
+      { id: 3, nome: "Chaveiro Artesanal", preco: 19.90, img: "https://images.unsplash.com/photo-1583225484285-01e4e4c4ef08?w=800" },
+      { id: 4, nome: "Kit Presente", preco: 79.90, img: "https://images.unsplash.com/photo-1602524814906-b3ec4d57d249?w=800" }
+    ];
+
+    const lista = document.getElementById("lista-produtos");
+    produtos.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.nome}">
+        <h3>${p.nome}</h3>
+        <p>R$ ${p.preco.toFixed(2)}</p>
+        <button onclick="addCarrinho(${p.id})">Adicionar ao Carrinho</button>
+      `;
+      lista.appendChild(card);
+    });
+
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    function addCarrinho(id) {
+      const item = produtos.find(p => p.id === id);
+      const existe = carrinho.find(p => p.id === id);
+      if (existe) existe.qtd += 1;
+      else carrinho.push({ ...item, qtd: 1 });
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+      alert("Produto adicionado!");
+    }
+
+    function abrirCarrinho() {
+      const modal = document.getElementById("modal");
+      modal.style.display = "flex";
+      const itens = document.getElementById("itens-carrinho");
+      itens.innerHTML = "";
+      let total = 0;
+      carrinho.forEach(p => {
+        total += p.preco * p.qtd;
+        itens.innerHTML += `<p>${p.nome} x${p.qtd} - R$ ${(p.preco * p.qtd).toFixed(2)}</p>`;
+      });
+      document.getElementById("total").innerText = "Total: R$ " + total.toFixed(2);
+    }
+
+    function fecharCarrinho() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    function finalizarPedido() {
+      alert("Pedido finalizado com sucesso! 🎁");
+      carrinho = [];
+      localStorage.removeItem("carrinho");
+      fecharCarrinho();
+    }
+
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
